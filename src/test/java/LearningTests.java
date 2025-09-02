@@ -1,32 +1,22 @@
+import Core.BasicTestsFixture;
+import PageObjects.MainPage;
 import com.microsoft.playwright.*;
-import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-public class LearningTests {
-    Playwright playwright;
-    Browser browser;
-    Page page;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
-    @BeforeClass
-    public void setUp() {
-        playwright = Playwright.create();
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-        page = browser.newPage();
-    }
+public class LearningTests extends BasicTestsFixture {
 
     @Test
     public void testTitle() {
-        page.navigate("https://playwright.dev/");
-        String title = page.title();
-        System.out.println("Page title is: " + title);
-        Assert.assertTrue(title.contains("Playwright"));
-    }
+        //Arrange
+        page.navigate("https://www.youtube.com/");
+        MainPage mainPage = new MainPage(page);
 
-    @AfterClass
-    public void tearDown() {
-        browser.close();
-        playwright.close();
+        //Act
+        mainPage.searchMovie("Szachowy Mentor");
+
+        //Assert
+        assertThat(page.url()).contains("https://www.youtube.com/results?search_query=Szachowy+Mentor");
     }
 }
